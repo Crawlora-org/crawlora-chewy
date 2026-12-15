@@ -1,0 +1,2736 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "chewy.Answer": {
+      "properties": {
+        "helpful_count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_staff": {
+          "type": "boolean"
+        },
+        "submitted_at": {
+          "type": "string"
+        },
+        "submitted_by": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.Brand": {
+      "properties": {
+        "catalog_group_id": {
+          "type": "string"
+        },
+        "child_brand_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "facet_id": {
+          "description": "FacetID correlates this brand with chewy_facets: it equals that\nendpoint's options[].id for the same brand (ACANA is id 74 here and\nfacet_id 507405, which is exactly what chewy_facets reports as its\noption id).\n\nIt is NOT the value the filter param takes. chewy_category/chewy_search\nconsume the brand NAME -- filter=brand_facet:ACANA returns 33 products\non group 294, while filter=brand_facet:507405 returns none. Use Name\nfor filtering and FacetID only to join against chewy_facets.",
+          "example": "507405",
+          "type": "string"
+        },
+        "id": {
+          "example": "74",
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "long_description": {
+          "type": "string"
+        },
+        "name": {
+          "example": "ACANA",
+          "type": "string"
+        },
+        "short_description": {
+          "type": "string"
+        },
+        "updated_at": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.BrandsResponse": {
+      "properties": {
+        "brands": {
+          "items": {
+            "$ref": "#/definitions/chewy.Brand"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "example": 100,
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.CategoriesResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "group_id": {
+          "example": "332",
+          "type": "string"
+        },
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/chewy.CategoryGroup"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.CategoryAsset": {
+      "properties": {
+        "identifier": {
+          "example": "model-generated",
+          "type": "string"
+        },
+        "long_description": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "sequence": {
+          "type": "integer"
+        },
+        "short_description": {
+          "type": "string"
+        },
+        "usage": {
+          "example": "GeneratedRelatedSearch",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.CategoryBreadcrumb": {
+      "properties": {
+        "group_id": {
+          "example": "332",
+          "type": "string"
+        },
+        "text": {
+          "example": "Dog Food",
+          "type": "string"
+        },
+        "url_slug": {
+          "example": "food",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.CategoryContent": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "faqs": {
+          "items": {
+            "$ref": "#/definitions/chewy.CategoryFAQ"
+          },
+          "type": "array"
+        },
+        "meta_description": {
+          "type": "string"
+        },
+        "other_assets": {
+          "description": "OtherAssets are the group's other attachment assets, the model-generated\nrelated-search chips (usage GeneratedRelatedSearch / RelatedSearches) and\nany other usage, returned as Chewy gives them (maintainer decision\n2026-11-30: the earlier deliberate skip is lifted).",
+          "items": {
+            "$ref": "#/definitions/chewy.CategoryAsset"
+          },
+          "type": "array"
+        },
+        "page_title": {
+          "example": "Dry Dog Food - Healthy, High Quality Dog Food from Top Brands",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.CategoryFAQ": {
+      "properties": {
+        "answer": {
+          "type": "string"
+        },
+        "question": {
+          "example": "How much dry dog food should I feed my dog?",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.CategoryFacet": {
+      "properties": {
+        "name": {
+          "example": "Category",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/chewy.CategoryFacetOption"
+          },
+          "type": "array"
+        },
+        "value": {
+          "example": "categoryId",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.CategoryFacetOption": {
+      "properties": {
+        "display_label": {
+          "example": "Adult Dry Dog Food",
+          "type": "string"
+        },
+        "name": {
+          "example": "Adult",
+          "type": "string"
+        },
+        "product_count": {
+          "example": 64,
+          "type": "integer"
+        },
+        "url_slug": {
+          "example": "adult-dry-dog-food",
+          "type": "string"
+        },
+        "value": {
+          "example": "11098",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.CategoryGroup": {
+      "properties": {
+        "children": {
+          "items": {
+            "$ref": "#/definitions/chewy.CategoryGroup"
+          },
+          "type": "array"
+        },
+        "group_id": {
+          "example": "288",
+          "type": "string"
+        },
+        "name": {
+          "example": "Dog",
+          "type": "string"
+        },
+        "short_description": {
+          "example": "Dog Supplies",
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.CategoryProduct": {
+      "properties": {
+        "autoship_discount_pct": {
+          "example": "5%",
+          "type": "string"
+        },
+        "autoship_price": {
+          "example": 8.54,
+          "type": "number"
+        },
+        "currency_code": {
+          "example": "USD",
+          "type": "string"
+        },
+        "has_more_choices": {
+          "type": "boolean"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "in_stock": {
+          "example": true,
+          "type": "boolean"
+        },
+        "is_autoship_allowed": {
+          "example": true,
+          "type": "boolean"
+        },
+        "is_chewy_exclusive": {
+          "type": "boolean"
+        },
+        "is_deal": {
+          "type": "boolean"
+        },
+        "is_new": {
+          "type": "boolean"
+        },
+        "manufacturer": {
+          "example": "Nutri-Choice Advantage",
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parent_part_number": {
+          "example": "4238390",
+          "type": "string"
+        },
+        "part_number": {
+          "example": "4238414",
+          "type": "string"
+        },
+        "price": {
+          "example": 8.99,
+          "type": "number"
+        },
+        "rating": {
+          "example": 4.6,
+          "type": "number"
+        },
+        "rating_count": {
+          "type": "integer"
+        },
+        "strike_price": {
+          "type": "number"
+        },
+        "thumbnail_urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.CategoryResponse": {
+      "properties": {
+        "breadcrumbs": {
+          "items": {
+            "$ref": "#/definitions/chewy.CategoryBreadcrumb"
+          },
+          "type": "array"
+        },
+        "content": {
+          "$ref": "#/definitions/chewy.CategoryContent"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "facets": {
+          "items": {
+            "$ref": "#/definitions/chewy.CategoryFacet"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "group_id": {
+          "example": "294",
+          "type": "string"
+        },
+        "name": {
+          "example": "Dry Food",
+          "type": "string"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "example": 36,
+          "type": "integer"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/chewy.CategoryProduct"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 2185,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.Facet": {
+      "properties": {
+        "count": {
+          "example": 322,
+          "type": "integer"
+        },
+        "name": {
+          "example": "Brand",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/chewy.FacetOption"
+          },
+          "type": "array"
+        },
+        "value": {
+          "example": "brand_facet",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.FacetOption": {
+      "properties": {
+        "display_label": {
+          "example": "ACANA",
+          "type": "string"
+        },
+        "id": {
+          "example": "507405",
+          "type": "string"
+        },
+        "name": {
+          "example": "ACANA",
+          "type": "string"
+        },
+        "product_count": {
+          "example": 93,
+          "type": "integer"
+        },
+        "seo_hvf_slug": {
+          "example": "acana-dry-dog-food",
+          "type": "string"
+        },
+        "url_slug": {
+          "example": "dry-food",
+          "type": "string"
+        },
+        "value": {
+          "example": "ACANA",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.FacetsResponse": {
+      "properties": {
+        "count": {
+          "example": 12,
+          "type": "integer"
+        },
+        "facets": {
+          "items": {
+            "$ref": "#/definitions/chewy.Facet"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "group_id": {
+          "example": "294",
+          "type": "string"
+        },
+        "query": {
+          "example": "salmon dog food",
+          "type": "string"
+        },
+        "redirect_url": {
+          "description": "Set only when Chewy answers q with a page that has no product list (a\nguide, the deals hub, one product). facets is then empty.",
+          "example": "https://www.chewy.com/g/animal-shelters-and-rescues",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 2208,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.GTINLookupResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "not_found": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "part_numbers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.InventoryResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/chewy.ItemInventory"
+          },
+          "type": "array"
+        },
+        "not_found": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ItemAttribute": {
+      "properties": {
+        "displayable": {
+          "type": "boolean"
+        },
+        "group": {
+          "example": "STANDARD",
+          "type": "string"
+        },
+        "identifier": {
+          "example": "LitterMaterial",
+          "type": "string"
+        },
+        "name": {
+          "example": "Litter Material",
+          "type": "string"
+        },
+        "usage": {
+          "example": "DESCRIPTIVE",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/definitions/chewy.ItemAttributeValue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ItemAttributeValue": {
+      "properties": {
+        "id": {
+          "example": 1234,
+          "type": "integer"
+        },
+        "value": {
+          "example": "Adult",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ItemAttributes": {
+      "properties": {
+        "attributes": {
+          "items": {
+            "$ref": "#/definitions/chewy.ItemAttribute"
+          },
+          "type": "array"
+        },
+        "autoship_discount_pct": {
+          "example": 5,
+          "type": "number"
+        },
+        "brand": {
+          "example": "World's Best",
+          "type": "string"
+        },
+        "bundle_items": {
+          "items": {
+            "$ref": "#/definitions/chewy.ItemBundleMember"
+          },
+          "type": "array"
+        },
+        "bundle_title": {
+          "type": "string"
+        },
+        "category_group_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "entry_id": {
+          "example": "37591",
+          "type": "string"
+        },
+        "gtin": {
+          "example": "322591001700",
+          "type": "string"
+        },
+        "is_autoship_allowed": {
+          "description": "Autoship.",
+          "type": "boolean"
+        },
+        "is_bundle": {
+          "description": "Bundle structure.",
+          "type": "boolean"
+        },
+        "is_bundle_multi_sku": {
+          "type": "boolean"
+        },
+        "is_bundle_same_sku": {
+          "type": "boolean"
+        },
+        "is_discontinued": {
+          "type": "boolean"
+        },
+        "is_frozen": {
+          "type": "boolean"
+        },
+        "is_gift_card": {
+          "type": "boolean"
+        },
+        "is_pharmaceutical": {
+          "description": "Handling and compliance flags. These drive how an order ships and\nwhether it needs vet authorization -- none of them are exposed by any\nother endpoint in this family.",
+          "type": "boolean"
+        },
+        "is_published": {
+          "type": "boolean"
+        },
+        "is_refrigerated": {
+          "type": "boolean"
+        },
+        "is_single_tablet": {
+          "type": "boolean"
+        },
+        "is_vet_diet": {
+          "type": "boolean"
+        },
+        "merch_class_identifiers": {
+          "description": "Catalog membership -- the merchandising classification path and the\nnumeric category group ids this SKU belongs to. The group ids feed\nstraight back into chewy_category's group_id.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "example": "Lavender Scented Clumping Corn Cat Litter, 28-lb bag",
+          "type": "string"
+        },
+        "part_number": {
+          "example": "52448",
+          "type": "string"
+        },
+        "preset_frequency": {
+          "$ref": "#/definitions/chewy.ItemFrequency"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ItemAttributesResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/chewy.ItemAttributes"
+          },
+          "type": "array"
+        },
+        "not_found": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ItemBundleMember": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "part_number": {
+          "example": "101143",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ItemFrequency": {
+      "properties": {
+        "unit": {
+          "example": "WEEK",
+          "type": "string"
+        },
+        "value": {
+          "example": 5,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ItemInventory": {
+      "properties": {
+        "available_date": {
+          "description": "AvailableDate is upstream's own as-of timestamp for this reading.",
+          "type": "string"
+        },
+        "is_freezer_item": {
+          "type": "boolean"
+        },
+        "part_number": {
+          "example": "101143",
+          "type": "string"
+        },
+        "quantity_available_to_site": {
+          "description": "QuantityAvailableToSite is what the storefront may actually sell --\ntypically far below quantity_on_hand, and the figure that governs\nwhether a product reads as in stock.",
+          "example": 11410,
+          "type": "integer"
+        },
+        "quantity_in_progress": {
+          "description": "QuantityInProgress is inbound/being-processed units not yet on hand.",
+          "example": 5493,
+          "type": "integer"
+        },
+        "quantity_on_hand": {
+          "description": "QuantityOnHand is total units physically in Chewy's warehouses.",
+          "example": 84386,
+          "type": "integer"
+        },
+        "quantity_reserved": {
+          "description": "QuantityReserved is units already committed to unshipped orders.",
+          "type": "integer"
+        },
+        "status": {
+          "description": "Status is Chewy's own availability enum: AVAILABLE, OUT_OF_STOCK, or\nOUTSIDE_TNT (outside the transit-time network -- stocked, but not\ndeliverable to the requested destination in the promised window).",
+          "example": "AVAILABLE",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.Product": {
+      "properties": {
+        "brand": {
+          "example": "Frisco",
+          "type": "string"
+        },
+        "brand_url": {
+          "type": "string"
+        },
+        "breadcrumbs": {
+          "items": {
+            "$ref": "#/definitions/chewy.ProductBreadcrumb"
+          },
+          "type": "array"
+        },
+        "currency_code": {
+          "example": "USD",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "dimensions": {
+          "example": "8.46 x 11.02 x 0.39 in",
+          "type": "string"
+        },
+        "entry_id": {
+          "example": "185468",
+          "type": "string"
+        },
+        "icons": {
+          "items": {
+            "$ref": "#/definitions/chewy.ProductIcon"
+          },
+          "type": "array"
+        },
+        "images": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "in_stock": {
+          "type": "boolean"
+        },
+        "max_quantity": {
+          "example": 50,
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parent_entry_id": {
+          "example": "185466",
+          "type": "string"
+        },
+        "parent_part_number": {
+          "example": "158730",
+          "type": "string"
+        },
+        "part_number": {
+          "example": "158732",
+          "type": "string"
+        },
+        "price": {
+          "example": 15.99,
+          "type": "number"
+        },
+        "promotions": {
+          "items": {
+            "$ref": "#/definitions/chewy.ProductPromotion"
+          },
+          "type": "array"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/definitions/chewy.ProductQuestion"
+          },
+          "type": "array"
+        },
+        "questions_count": {
+          "type": "integer"
+        },
+        "rating": {
+          "example": 4.07,
+          "type": "number"
+        },
+        "rating_breakdown": {
+          "items": {
+            "$ref": "#/definitions/chewy.ProductRatingBreakdown"
+          },
+          "type": "array"
+        },
+        "rating_count": {
+          "type": "integer"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/chewy.Review"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "weight": {
+          "description": "Weight/Dimensions are the item's shipping weight and package size as\nChewy states them (\"40 pounds\", \"8.46 x 11.02 x 0.39 in\"). Both are\nfree-text upstream and are often absent, so they are passed through\nrather than parsed into numbers and units.",
+          "example": "40 pounds",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ProductBreadcrumb": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ProductIcon": {
+      "properties": {
+        "image_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ProductPromotion": {
+      "properties": {
+        "id": {
+          "example": 19408,
+          "type": "integer"
+        },
+        "long_description": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "short_description": {
+          "description": "ShortDescription is the customer-facing one-liner, e.g.\n\"Spend $75 on Select Pro Plan item, Get $25 eGC with code PURINAPRO25\".",
+          "type": "string"
+        },
+        "type": {
+          "description": "Type is Chewy's own promotion category, e.g. \"Spend $X\" or \"BOGO\".",
+          "example": "Spend $X",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ProductQuestion": {
+      "properties": {
+        "answers": {
+          "items": {
+            "$ref": "#/definitions/chewy.Answer"
+          },
+          "type": "array"
+        },
+        "answers_total": {
+          "description": "AnswersTotal is how many answers the question has upstream, which can\nexceed len(Answers) when a caller limits them. Only chewy_questions\nselects it; chewy_product leaves it zero and omitempty hides it, so\nthat endpoint's payload is unchanged.",
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_staff_answered": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ProductRatingBreakdown": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "percent": {
+          "type": "number"
+        },
+        "stars": {
+          "example": 5,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ProductResponse": {
+      "properties": {
+        "fetched_at": {
+          "type": "string"
+        },
+        "product": {
+          "$ref": "#/definitions/chewy.Product"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ProductSummary": {
+      "properties": {
+        "brand": {
+          "example": "World's Best",
+          "type": "string"
+        },
+        "buyable": {
+          "type": "boolean"
+        },
+        "currency_code": {
+          "example": "USD",
+          "type": "string"
+        },
+        "discontinued": {
+          "type": "boolean"
+        },
+        "gtin": {
+          "type": "string"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "in_stock": {
+          "type": "boolean"
+        },
+        "list_price": {
+          "type": "number"
+        },
+        "manufacturer_part_number": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "on_special": {
+          "type": "boolean"
+        },
+        "parent_part_number": {
+          "type": "string"
+        },
+        "part_number": {
+          "example": "52448",
+          "type": "string"
+        },
+        "price": {
+          "example": 34.99,
+          "type": "number"
+        },
+        "rating": {
+          "example": 4.1157,
+          "type": "number"
+        },
+        "rating_count": {
+          "type": "integer"
+        },
+        "short_description": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ProductVariant": {
+      "properties": {
+        "autoship_price": {
+          "type": "number"
+        },
+        "currency_code": {
+          "example": "USD",
+          "type": "string"
+        },
+        "entry_id": {
+          "type": "string"
+        },
+        "image_urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "in_stock": {
+          "type": "boolean"
+        },
+        "is_requested": {
+          "type": "boolean"
+        },
+        "name": {
+          "example": "Frisco Lion Mane Dog & Cat Costume, Medium",
+          "type": "string"
+        },
+        "number_of_units": {
+          "type": "number"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/definitions/chewy.VariantOption"
+          },
+          "type": "array"
+        },
+        "part_number": {
+          "example": "158732",
+          "type": "string"
+        },
+        "price": {
+          "example": 15.99,
+          "type": "number"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ProductsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "not_found": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/chewy.ProductSummary"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.QuestionsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "has_next_page": {
+          "type": "boolean"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "example": 20,
+          "type": "integer"
+        },
+        "part_number": {
+          "example": "67742",
+          "type": "string"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/definitions/chewy.ProductQuestion"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 142,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.Review": {
+      "properties": {
+        "contributor_badge": {
+          "type": "string"
+        },
+        "helpful_count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "incentivized": {
+          "type": "boolean"
+        },
+        "photo_urls": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "submitted_at": {
+          "type": "string"
+        },
+        "submitted_by": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.ReviewsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "has_next_page": {
+          "type": "boolean"
+        },
+        "page": {
+          "example": 1,
+          "type": "integer"
+        },
+        "page_size": {
+          "example": 20,
+          "type": "integer"
+        },
+        "part_number": {
+          "example": "67742",
+          "type": "string"
+        },
+        "rating": {
+          "example": 4.4,
+          "type": "number"
+        },
+        "rating_count": {
+          "example": 22965,
+          "type": "integer"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/chewy.Review"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 9696,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.SearchResponse": {
+      "properties": {
+        "breadcrumbs": {
+          "items": {
+            "$ref": "#/definitions/chewy.CategoryBreadcrumb"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "facets": {
+          "items": {
+            "$ref": "#/definitions/chewy.CategoryFacet"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "products": {
+          "items": {
+            "$ref": "#/definitions/chewy.CategoryProduct"
+          },
+          "type": "array"
+        },
+        "query": {
+          "example": "salmon dog food",
+          "type": "string"
+        },
+        "redirect_url": {
+          "description": "Set only when Chewy answers the query with a page that has no product\nlist (a guide, the deals hub, one product). products is then empty.",
+          "example": "https://www.chewy.com/g/animal-shelters-and-rescues",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 1451,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.SuggestResponse": {
+      "properties": {
+        "articles": {
+          "items": {
+            "$ref": "#/definitions/chewy.SuggestedArticle"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "redirect_url": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "suggestions": {
+          "items": {
+            "$ref": "#/definitions/chewy.Suggestion"
+          },
+          "type": "array"
+        },
+        "term": {
+          "example": "salmon dog",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.SuggestedArticle": {
+      "properties": {
+        "thumbnail_url": {
+          "type": "string"
+        },
+        "title": {
+          "example": "What Is the Best Dog Food for Small Dogs?",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.Suggestion": {
+      "properties": {
+        "term": {
+          "example": "salmon dog food",
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.VariantOption": {
+      "properties": {
+        "name": {
+          "example": "Size",
+          "type": "string"
+        },
+        "values": {
+          "example": [
+            "Medium"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.VariantsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "parent_entry_id": {
+          "type": "string"
+        },
+        "parent_name": {
+          "example": "Frisco Lion Mane Dog & Cat Costume",
+          "type": "string"
+        },
+        "parent_part_number": {
+          "example": "158730",
+          "type": "string"
+        },
+        "parent_url": {
+          "type": "string"
+        },
+        "requested_part_number": {
+          "example": "158732",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "variants": {
+          "items": {
+            "$ref": "#/definitions/chewy.ProductVariant"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.brandsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chewy.BrandsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.categoriesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chewy.CategoriesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.categoryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chewy.CategoryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.facetsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chewy.FacetsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.gtinLookupResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chewy.GTINLookupResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.inventoryResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chewy.InventoryResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.itemAttributesResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chewy.ItemAttributesResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.productResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chewy.ProductResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.productsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chewy.ProductsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.questionsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chewy.QuestionsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.reviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chewy.ReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chewy.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.suggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chewy.SuggestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "chewy.variantsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/chewy.VariantsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/chewy/brands": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of Chewy's full brand directory -- roughly 7,600 brands -- with each brand's id, name, Chewy's own written description, image, parent-catalog group, and its child brands where a brand umbrellas others (Purina lists 27). This is the whole catalog of brands, unlike chewy_facets, which only reports the brands present in one category's listing. Pass name to look up a single brand by exact name, case-insensitive; it is an exact match upstream, not a search, so \"Purina\" matches while \"purina pro\" does not. To filter products by a brand, pass the brand's NAME to chewy_category or chewy_search as filter=brand_facet:<name> -- facet_id is the join key onto chewy_facets' own option ids and is not accepted by the filter parameter.",
+        "operationId": "chewy-brands",
+        "parameters": [
+          {
+            "description": "Page number, 1-based (default 1).",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Brands per page, 1 to 500 (default 100).",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 100
+          },
+          {
+            "description": "Return only the brand with this exact name, case-insensitive. Exact match, not a search.",
+            "in": "query",
+            "name": "name",
+            "type": "string",
+            "x-example": "ACANA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chewy.brandsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Chewy's brand directory",
+        "tags": [
+          "chewy"
+        ]
+      }
+    },
+    "/chewy/categories": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Chewy's category taxonomy tree: how to discover group_id values for chewy_category, not the products within a category. Omitting group_id returns all top-level departments (Dog, Cat, Horse, Bird, Fish, Reptile, Small Pet, Farm and Livestock Supplies, Wild Bird and Wildlife Supplies, Pharmacy, Pet Parents); a group_id expands that specific group's own subtree instead. depth controls how many levels of subcategories are expanded in one call.",
+        "operationId": "chewy-categories",
+        "parameters": [
+          {
+            "description": "Chewy category group id to expand, e.g. 332 for Dog Food. Omit for the full top-level department tree.",
+            "in": "query",
+            "name": "group_id",
+            "type": "string",
+            "x-example": "332"
+          },
+          {
+            "description": "How many levels of subcategories to expand, 1 to 3 (default 2)",
+            "in": "query",
+            "name": "depth",
+            "type": "integer",
+            "x-example": 2
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chewy.categoriesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse Chewy's category taxonomy tree",
+        "tags": [
+          "chewy"
+        ]
+      }
+    },
+    "/chewy/category": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page (36 products) of a Chewy category/browse listing's product grid (price, autoship price/discount, stock, rating, images), plus embedded facets and breadcrumbs. group_id is Chewy's own numeric category id -- the trailing id segment of a chewy.com/b/<slug>-<id> browse URL, e.g. 294 for /b/dry-food-294. Every breadcrumbs[].group_id and facets[].options[].value in a response is a ready-to-use group_id for a follow-up call, so a caller can discover the full category taxonomy starting from a known category. A group_id Chewy does not recognize returns a 404 rather than an unfiltered listing. sort and filter narrow/reorder the listing; every facets[].value paired with one of that facet's options[].value from any prior response is a valid filter key:value pair (e.g. brand, breed size, flavor, price range, customer rating -- whichever facets that category exposes). Set include_content to also return the category's curated editorial content -- Chewy's own FAQ question/answer pairs, the rich category description, and the SEO page title and meta description; it costs no extra upstream call and is omitted entirely when not requested. A keyword search carries none of this content, so it is a category-only addition.",
+        "operationId": "chewy-category",
+        "parameters": [
+          {
+            "description": "Chewy's numeric category id, e.g. \\",
+            "in": "query",
+            "name": "group_id",
+            "required": true,
+            "type": "string",
+            "x-example": "294"
+          },
+          {
+            "description": "Page number, 36 products per page (default 1)",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Sort order. One of byRelevance, byNewest, byPopularity, byLowestPrice, byHighestPrice, byRating, byRatingCount. Defaults to Chewy's own relevance ordering when omitted.",
+            "enum": [
+              "byRelevance",
+              "byNewest",
+              "byPopularity",
+              "byLowestPrice",
+              "byHighestPrice",
+              "byRating",
+              "byRatingCount"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "byRating"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Repeatable, up to 10. Each value is \\",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "filter",
+            "type": "array",
+            "x-example": "brand_facet:ACANA"
+          },
+          {
+            "description": "Also return the category's curated editorial content -- Chewy's own FAQ question/answer pairs, the rich category description, and the SEO page title/meta description. Costs no extra upstream call. Omitted entirely when false (the default).",
+            "in": "query",
+            "name": "include_content",
+            "type": "boolean",
+            "x-example": true
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chewy.categoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse a Chewy category listing",
+        "tags": [
+          "chewy"
+        ]
+      }
+    },
+    "/chewy/facets": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the full set of refinement options (facets) a Chewy category or keyword search can be narrowed by -- brand, sub-category, lifestage, food form, breed size, special diet, health feature, flavor, ingredient, packaging type, price band, customer rating, and whichever other dimensions that listing exposes -- with each option's product count. No products are returned, so this is a much smaller call than chewy_category/chewy_search when only the option set is wanted. The Brand dimension is effectively Chewy's brand directory for the requested listing: each brand option carries its product count and, where Chewy publishes one, its own chewy.com/brands/<slug>-<id> landing-page slug in seo_hvf_slug. Exactly one of group_id or q is required. Every facets[].value paired with one of that facet's options[].value is a ready-to-use filter key:value pair for this endpoint, chewy_category, and chewy_search alike; passing filter here narrows the listing first, so the returned counts describe the already-narrowed result set. A q that Chewy redirects to a category or brand returns that listing's options; one it answers with a page that has no product list returns empty facets and redirect_url. A group_id Chewy does not recognize returns a 404 rather than an empty option set.",
+        "operationId": "chewy-facets",
+        "parameters": [
+          {
+            "description": "Chewy's numeric category id, e.g. \\",
+            "in": "query",
+            "name": "group_id",
+            "type": "string",
+            "x-example": "294"
+          },
+          {
+            "description": "Free-text search keywords to return refinement options for, e.g. \\",
+            "in": "query",
+            "name": "q",
+            "type": "string",
+            "x-example": "salmon dog food"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Repeatable, up to 10. Each value is \\",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "filter",
+            "type": "array",
+            "x-example": "brand_facet:ACANA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chewy.facetsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Chewy category or search's refinement options",
+        "tags": [
+          "chewy"
+        ]
+      }
+    },
+    "/chewy/gtin-lookup": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Resolves a batch of up to 20 GTIN/UPC barcodes to their Chewy part numbers in one call. gtins is a comma-separated list of barcodes, e.g. \"192268541316\". A barcode Chewy does not recognize is omitted from part_numbers and listed in not_found rather than causing the whole call to fail. The resolved part_numbers values feed directly into chewy_product/chewy_products.",
+        "operationId": "chewy-gtin-lookup",
+        "parameters": [
+          {
+            "description": "Comma-separated GTIN/UPC barcodes, up to 20",
+            "in": "query",
+            "name": "gtins",
+            "required": true,
+            "type": "string",
+            "x-example": "192268541316"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chewy.gtinLookupResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Resolve Chewy GTIN/UPC barcodes to part numbers",
+        "tags": [
+          "chewy"
+        ]
+      }
+    },
+    "/chewy/inventory": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Chewy's live warehouse inventory position for up to 20 products in one call, keyed by part number: the availability status, total units on hand, units inbound/in progress, units already reserved against unshipped orders, and the quantity actually available to the storefront. This is the only Chewy surface that carries real quantities -- every other endpoint in this family reports stock as a single boolean, so \"36 units left\" and \"84,386 units left\" are indistinguishable there. Quantities are live and move between calls. Part numbers Chewy does not return inventory for are reported in not_found; if none resolve the response is a 404.",
+        "operationId": "chewy-inventory",
+        "parameters": [
+          {
+            "description": "Comma-separated Chewy part numbers, up to 20 per request, e.g. \\",
+            "in": "query",
+            "name": "part_numbers",
+            "required": true,
+            "type": "string",
+            "x-example": "101143,52448"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chewy.inventoryResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up live warehouse inventory for a batch of Chewy products",
+        "tags": [
+          "chewy"
+        ]
+      }
+    },
+    "/chewy/item-attributes": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Chewy's own specification table for up to 20 products in one call, keyed by part number -- the structured attribute list (lifestage, pet type, product type, material, made-in country, packaging type, flavor, defining size, plus long-form key-benefits and cautions copy), together with the handling and compliance flags that govern how an item ships (pharmaceutical, prescription vet-diet, frozen, refrigerated, single-tablet, gift card), its bundle structure and component SKUs, its autoship eligibility/discount and preset reorder cadence, its merchandising classification path, and the numeric category group ids it belongs to (each usable directly as chewy_category's group_id). This complements rather than repeats chewy_products and chewy_product: price, rating, images, reviews, and descriptions stay on those endpoints, and the attribute table is not available from either. Use the group parameter to return a single attribute group. Part numbers Chewy does not recognize are reported in not_found; if none of them resolve the response is a 404.",
+        "operationId": "chewy-item-attributes",
+        "parameters": [
+          {
+            "description": "Comma-separated Chewy part numbers, up to 20 per request, e.g. \\",
+            "in": "query",
+            "name": "part_numbers",
+            "required": true,
+            "type": "string",
+            "x-example": "52448,101143"
+          },
+          {
+            "description": "Return only attributes in one group. One of DEFINING, STANDARD, EXTENDED, HIDDEN. Omit for every group.",
+            "enum": [
+              "DEFINING",
+              "STANDARD",
+              "EXTENDED",
+              "HIDDEN"
+            ],
+            "in": "query",
+            "name": "group",
+            "type": "string",
+            "x-example": "STANDARD"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chewy.itemAttributesResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up a batch of Chewy products' structured attributes and handling flags",
+        "tags": [
+          "chewy"
+        ]
+      }
+    },
+    "/chewy/product": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one Chewy product's full detail: name, brand, description, images, price, stock, rating and its star-count breakdown, category breadcrumbs, customer questions and answers, and customer reviews. id is the numeric id from a chewy.com PDP URL, e.g. 185468 from https://www.chewy.com/frisco-lion-mane-dog-cat-costume/dp/185468 -- also the same value a chewy_category response's products[].part_number field carries for that product's own default variant. The response also carries the item's shipping weight and package dimensions as Chewy states them, its per-order purchase limit, and any promotions currently attached to it (each with a type such as \"Spend $X\" or \"BOGO\", plus short and long descriptions).",
+        "operationId": "chewy-product",
+        "parameters": [
+          {
+            "description": "Numeric id from a chewy.com PDP URL",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "185468"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chewy.productResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Chewy product's detail",
+        "tags": [
+          "chewy"
+        ]
+      }
+    },
+    "/chewy/product-questions": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of a Chewy product's customer questions, each with its answers (text, author, date, staff flag, helpful count). chewy_product embeds only the first 20 questions with no way to page past them; this endpoint reaches the whole set. id is the numeric id from any chewy.com PDP URL, and questions are shared across a product's variants, so any variant's id returns the same set. Each question reports answers_total alongside its answers array, so a caller can tell when answers were truncated by answer_limit. Chewy offers no sort or filter on questions, so this endpoint deliberately exposes paging only.",
+        "operationId": "chewy-product-questions",
+        "parameters": [
+          {
+            "description": "The numeric id from a chewy.com PDP URL, e.g. \\",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "767806"
+          },
+          {
+            "description": "Page number, 1-based (default 1).",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Questions per page, 1 to 50 (default 20).",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Answers to return per question, 1 to 20 (default 10). Each question also reports answers_total.",
+            "in": "query",
+            "name": "answer_limit",
+            "type": "integer",
+            "x-example": 10
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chewy.questionsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Chewy product's customer questions and answers, paginated",
+        "tags": [
+          "chewy"
+        ]
+      }
+    },
+    "/chewy/product-reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of a Chewy product's customer reviews -- rating, title, body, author, submission date, helpful count, incentivized flag, and contributor badge -- with sorting and positive/negative filtering. chewy_product embeds only the first 20 reviews with no way to page past them; this endpoint reaches the whole set (products routinely carry thousands). id is the numeric id from any chewy.com PDP URL, and reviews are shared across a product's variants, so any variant's id returns the same set. total is the count for the current filter, so it drops when filter is applied, while rating_count stays the product's overall rating tally.",
+        "operationId": "chewy-product-reviews",
+        "parameters": [
+          {
+            "description": "The numeric id from a chewy.com PDP URL, e.g. \\",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "767806"
+          },
+          {
+            "description": "Page number, 1-based (default 1).",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Reviews per page, 1 to 50 (default 20).",
+            "in": "query",
+            "name": "limit",
+            "type": "integer",
+            "x-example": 20
+          },
+          {
+            "description": "Sort order. One of MOST_RELEVANT, NEWEST, OLDEST, HIGHEST_RATING, LOWEST_RATING, PHOTOS. Defaults to Chewy's own ordering when omitted.",
+            "enum": [
+              "MOST_RELEVANT",
+              "NEWEST",
+              "OLDEST",
+              "HIGHEST_RATING",
+              "LOWEST_RATING",
+              "PHOTOS"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "NEWEST"
+          },
+          {
+            "description": "Restrict to POSITIVE (4-5 star) or NEGATIVE (1-3 star) reviews. Omit for all.",
+            "enum": [
+              "POSITIVE",
+              "NEGATIVE"
+            ],
+            "in": "query",
+            "name": "filter",
+            "type": "string",
+            "x-example": "POSITIVE"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chewy.reviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a Chewy product's customer reviews, paginated",
+        "tags": [
+          "chewy"
+        ]
+      }
+    },
+    "/chewy/products": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a batch of up to 20 Chewy products' lightweight summaries (price, rating, stock, images) in one call. part_numbers is a comma-separated list of Chewy part numbers, e.g. \"52448,767758\" -- the same value chewy_product returns as part_number/parent_part_number, and chewy_category/chewy_search return as products[].part_number. A part number Chewy does not recognize is omitted from products and listed in not_found rather than causing the whole call to fail.",
+        "operationId": "chewy-products",
+        "parameters": [
+          {
+            "description": "Comma-separated Chewy part numbers, up to 20",
+            "in": "query",
+            "name": "part_numbers",
+            "required": true,
+            "type": "string",
+            "x-example": "52448,767758"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chewy.productsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a batch of Chewy products' lightweight summaries",
+        "tags": [
+          "chewy"
+        ]
+      }
+    },
+    "/chewy/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of a Chewy keyword search's product listing (price, autoship price/discount, stock, rating, images), plus embedded facets. q is free-text search keywords, e.g. \"salmon dog food\". A category or brand query (e.g. \"dog food\", \"cat litter\", \"aqueon\") returns that category's or brand's listing, as a chewy.com visitor would see it, and source_url reflects the listing fetched. A query Chewy answers with a page that has no product list returns total 0, empty products and redirect_url. sort and filter narrow/reorder the listing; every facets[].value paired with one of that facet's options[].value from any prior response is a valid filter key:value pair.",
+        "operationId": "chewy-search",
+        "parameters": [
+          {
+            "description": "Free-text search keywords",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "salmon dog food"
+          },
+          {
+            "description": "Page number, 36 products per page (default 1)",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Sort order. One of byRelevance, byNewest, byPopularity, byLowestPrice, byHighestPrice, byRating, byRatingCount. Defaults to Chewy's own relevance ordering when omitted.",
+            "enum": [
+              "byRelevance",
+              "byNewest",
+              "byPopularity",
+              "byLowestPrice",
+              "byHighestPrice",
+              "byRating",
+              "byRatingCount"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "byRating"
+          },
+          {
+            "collectionFormat": "csv",
+            "description": "Repeatable, up to 10. Each value is \\",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "filter",
+            "type": "array",
+            "x-example": "brand_facet:ACANA"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chewy.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Chewy by keyword",
+        "tags": [
+          "chewy"
+        ]
+      }
+    },
+    "/chewy/suggest": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Chewy's own search-box typeahead result for a partial query term: search-term suggestions (some resolving directly to a category/brand browse URL via their own url field) plus a handful of educational-content article suggestions. term is a partial query, e.g. \"salmon dog\" or \"blue buff\". Omit term entirely to get what Chewy shows on an empty search box instead: its current Popular Searches (each resolving to a category or brand listing) and Popular Articles.",
+        "operationId": "chewy-suggest",
+        "parameters": [
+          {
+            "description": "Partial search text, e.g. \\",
+            "in": "query",
+            "name": "term",
+            "type": "string",
+            "x-example": "salmon dog"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chewy.suggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Chewy search-box typeahead suggestions",
+        "tags": [
+          "chewy"
+        ]
+      }
+    },
+    "/chewy/variants": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the full roster of purchasable variants for the product a given item belongs to -- every size, flavor, or color Chewy sells it in -- with each variant's own part number, price, Autoship price, stock, images, and the defining option that distinguishes it (e.g. Size = Medium). id is the numeric id from any chewy.com PDP URL; passing any one variant's id returns that variant's whole family, and the variant you asked for is flagged with is_requested. This answers a question chewy_product cannot: chewy_product describes only the single variant it was given and names its parent, but never lists the siblings or their prices. Only the defining option is returned, not the full attribute table -- use chewy_item_attributes for that.",
+        "operationId": "chewy-variants",
+        "parameters": [
+          {
+            "description": "The numeric id from a chewy.com PDP URL, e.g. \\",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "185468"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/chewy.variantsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List every size/flavor variant of a Chewy product",
+        "tags": [
+          "chewy"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "chewy"
+    }
+  ]
+}

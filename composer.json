@@ -1,0 +1,48 @@
+{
+  "name": "crawlora/chewy",
+  "description": "PHP client for Crawlora's hosted Chewy API. Access pet product search and details, brands, categories, facets, inventory, variants, identifiers, reviews, and questions.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "chewy",
+    "chewy-api",
+    "chewy-scraper",
+    "chewy-data",
+    "chewy-brands",
+    "chewy-categories",
+    "chewy-facets",
+    "chewy-inventory",
+    "chewy-variants",
+    "chewy-identifiers",
+    "chewy-reviews",
+    "chewy-questions"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Chewy\\": "php/src/Crawlora/Chewy/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Chewy\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=chewy-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-chewy",
+    "docs": "https://github.com/Crawlora-org/crawlora-chewy/blob/main/php/README.md"
+  }
+}
