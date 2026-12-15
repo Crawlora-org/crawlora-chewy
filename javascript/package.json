@@ -1,0 +1,34 @@
+{
+  "name": "@crawlora-org/chewy",
+  "version": "0.1.0",
+  "description": "JavaScript and TypeScript client for Crawlora's hosted Chewy API. Access pet product search and details, brands, categories, facets, inventory, variants, identifiers, reviews, and questions.",
+  "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=chewy-javascript-homepage",
+  "bugs": { "url": "https://github.com/Crawlora-org/crawlora-chewy/issues" },
+  "keywords": ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "chewy", "chewy-api", "chewy-scraper", "chewy-data", "chewy-brands", "chewy-categories", "chewy-facets", "chewy-inventory", "chewy-variants", "chewy-identifiers", "chewy-reviews", "chewy-questions"],
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": ["src", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Crawlora-org/crawlora-chewy",
+    "directory": "javascript"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "pack:check": "npm pack --dry-run --ignore-scripts",
+    "generate": "python3 ../scripts/generate.py"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}

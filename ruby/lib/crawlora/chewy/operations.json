@@ -1,0 +1,805 @@
+{
+  "platform": "chewy",
+  "operationCount": 14,
+  "operationIds": [
+    "chewy-brands",
+    "chewy-categories",
+    "chewy-category",
+    "chewy-facets",
+    "chewy-gtin-lookup",
+    "chewy-inventory",
+    "chewy-item-attributes",
+    "chewy-product",
+    "chewy-product-questions",
+    "chewy-product-reviews",
+    "chewy-products",
+    "chewy-search",
+    "chewy-suggest",
+    "chewy-variants"
+  ],
+  "methods": {
+    "brands": "chewy-brands",
+    "categories": "chewy-categories",
+    "category": "chewy-category",
+    "facets": "chewy-facets",
+    "gtin_lookup": "chewy-gtin-lookup",
+    "inventory": "chewy-inventory",
+    "item_attributes": "chewy-item-attributes",
+    "product": "chewy-product",
+    "product_questions": "chewy-product-questions",
+    "product_reviews": "chewy-product-reviews",
+    "products": "chewy-products",
+    "search": "chewy-search",
+    "suggest": "chewy-suggest",
+    "variants": "chewy-variants"
+  },
+  "operations": {
+    "chewy-brands": {
+      "id": "chewy-brands",
+      "method": "GET",
+      "path": "/chewy/brands",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "name",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Page number, 1-based (default 1).",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Brands per page, 1 to 500 (default 100).",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 100
+        },
+        {
+          "description": "Return only the brand with this exact name, case-insensitive. Exact match, not a search.",
+          "in": "query",
+          "name": "name",
+          "type": "string",
+          "x-example": "ACANA"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chewy-categories": {
+      "id": "chewy-categories",
+      "method": "GET",
+      "path": "/chewy/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "group_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "depth",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chewy category group id to expand, e.g. 332 for Dog Food. Omit for the full top-level department tree.",
+          "in": "query",
+          "name": "group_id",
+          "type": "string",
+          "x-example": "332"
+        },
+        {
+          "description": "How many levels of subcategories to expand, 1 to 3 (default 2)",
+          "in": "query",
+          "name": "depth",
+          "type": "integer",
+          "x-example": 2
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chewy-category": {
+      "id": "chewy-category",
+      "method": "GET",
+      "path": "/chewy/category",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "group_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "byRelevance",
+            "byNewest",
+            "byPopularity",
+            "byLowestPrice",
+            "byHighestPrice",
+            "byRating",
+            "byRatingCount"
+          ]
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array"
+        },
+        {
+          "name": "include_content",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chewy's numeric category id, e.g. \\",
+          "in": "query",
+          "name": "group_id",
+          "required": true,
+          "type": "string",
+          "x-example": "294"
+        },
+        {
+          "description": "Page number, 36 products per page (default 1)",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Sort order. One of byRelevance, byNewest, byPopularity, byLowestPrice, byHighestPrice, byRating, byRatingCount. Defaults to Chewy's own relevance ordering when omitted.",
+          "enum": [
+            "byRelevance",
+            "byNewest",
+            "byPopularity",
+            "byLowestPrice",
+            "byHighestPrice",
+            "byRating",
+            "byRatingCount"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "byRating"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Repeatable, up to 10. Each value is \\",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "filter",
+          "type": "array",
+          "x-example": "brand_facet:ACANA"
+        },
+        {
+          "description": "Also return the category's curated editorial content -- Chewy's own FAQ question/answer pairs, the rich category description, and the SEO page title/meta description. Costs no extra upstream call. Omitted entirely when false (the default).",
+          "in": "query",
+          "name": "include_content",
+          "type": "boolean",
+          "x-example": true
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chewy-facets": {
+      "id": "chewy-facets",
+      "method": "GET",
+      "path": "/chewy/facets",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "group_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Chewy's numeric category id, e.g. \\",
+          "in": "query",
+          "name": "group_id",
+          "type": "string",
+          "x-example": "294"
+        },
+        {
+          "description": "Free-text search keywords to return refinement options for, e.g. \\",
+          "in": "query",
+          "name": "q",
+          "type": "string",
+          "x-example": "salmon dog food"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Repeatable, up to 10. Each value is \\",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "filter",
+          "type": "array",
+          "x-example": "brand_facet:ACANA"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chewy-gtin-lookup": {
+      "id": "chewy-gtin-lookup",
+      "method": "GET",
+      "path": "/chewy/gtin-lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "gtins",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated GTIN/UPC barcodes, up to 20",
+          "in": "query",
+          "name": "gtins",
+          "required": true,
+          "type": "string",
+          "x-example": "192268541316"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chewy-inventory": {
+      "id": "chewy-inventory",
+      "method": "GET",
+      "path": "/chewy/inventory",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "part_numbers",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated Chewy part numbers, up to 20 per request, e.g. \\",
+          "in": "query",
+          "name": "part_numbers",
+          "required": true,
+          "type": "string",
+          "x-example": "101143,52448"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chewy-item-attributes": {
+      "id": "chewy-item-attributes",
+      "method": "GET",
+      "path": "/chewy/item-attributes",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "part_numbers",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "group",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "DEFINING",
+            "STANDARD",
+            "EXTENDED",
+            "HIDDEN"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated Chewy part numbers, up to 20 per request, e.g. \\",
+          "in": "query",
+          "name": "part_numbers",
+          "required": true,
+          "type": "string",
+          "x-example": "52448,101143"
+        },
+        {
+          "description": "Return only attributes in one group. One of DEFINING, STANDARD, EXTENDED, HIDDEN. Omit for every group.",
+          "enum": [
+            "DEFINING",
+            "STANDARD",
+            "EXTENDED",
+            "HIDDEN"
+          ],
+          "in": "query",
+          "name": "group",
+          "type": "string",
+          "x-example": "STANDARD"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chewy-product": {
+      "id": "chewy-product",
+      "method": "GET",
+      "path": "/chewy/product",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric id from a chewy.com PDP URL",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "185468"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chewy-product-questions": {
+      "id": "chewy-product-questions",
+      "method": "GET",
+      "path": "/chewy/product-questions",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "answer_limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "The numeric id from a chewy.com PDP URL, e.g. \\",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "767806"
+        },
+        {
+          "description": "Page number, 1-based (default 1).",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Questions per page, 1 to 50 (default 20).",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Answers to return per question, 1 to 20 (default 10). Each question also reports answers_total.",
+          "in": "query",
+          "name": "answer_limit",
+          "type": "integer",
+          "x-example": 10
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chewy-product-reviews": {
+      "id": "chewy-product-reviews",
+      "method": "GET",
+      "path": "/chewy/product-reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "MOST_RELEVANT",
+            "NEWEST",
+            "OLDEST",
+            "HIGHEST_RATING",
+            "LOWEST_RATING",
+            "PHOTOS"
+          ]
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "POSITIVE",
+            "NEGATIVE"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "The numeric id from a chewy.com PDP URL, e.g. \\",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "767806"
+        },
+        {
+          "description": "Page number, 1-based (default 1).",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Reviews per page, 1 to 50 (default 20).",
+          "in": "query",
+          "name": "limit",
+          "type": "integer",
+          "x-example": 20
+        },
+        {
+          "description": "Sort order. One of MOST_RELEVANT, NEWEST, OLDEST, HIGHEST_RATING, LOWEST_RATING, PHOTOS. Defaults to Chewy's own ordering when omitted.",
+          "enum": [
+            "MOST_RELEVANT",
+            "NEWEST",
+            "OLDEST",
+            "HIGHEST_RATING",
+            "LOWEST_RATING",
+            "PHOTOS"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "NEWEST"
+        },
+        {
+          "description": "Restrict to POSITIVE (4-5 star) or NEGATIVE (1-3 star) reviews. Omit for all.",
+          "enum": [
+            "POSITIVE",
+            "NEGATIVE"
+          ],
+          "in": "query",
+          "name": "filter",
+          "type": "string",
+          "x-example": "POSITIVE"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chewy-products": {
+      "id": "chewy-products",
+      "method": "GET",
+      "path": "/chewy/products",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "part_numbers",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated Chewy part numbers, up to 20",
+          "in": "query",
+          "name": "part_numbers",
+          "required": true,
+          "type": "string",
+          "x-example": "52448,767758"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chewy-search": {
+      "id": "chewy-search",
+      "method": "GET",
+      "path": "/chewy/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "byRelevance",
+            "byNewest",
+            "byPopularity",
+            "byLowestPrice",
+            "byHighestPrice",
+            "byRating",
+            "byRatingCount"
+          ]
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "collectionFormat": "csv",
+          "type": "array"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Free-text search keywords",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "salmon dog food"
+        },
+        {
+          "description": "Page number, 36 products per page (default 1)",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Sort order. One of byRelevance, byNewest, byPopularity, byLowestPrice, byHighestPrice, byRating, byRatingCount. Defaults to Chewy's own relevance ordering when omitted.",
+          "enum": [
+            "byRelevance",
+            "byNewest",
+            "byPopularity",
+            "byLowestPrice",
+            "byHighestPrice",
+            "byRating",
+            "byRatingCount"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "byRating"
+        },
+        {
+          "collectionFormat": "csv",
+          "description": "Repeatable, up to 10. Each value is \\",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "filter",
+          "type": "array",
+          "x-example": "brand_facet:ACANA"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chewy-suggest": {
+      "id": "chewy-suggest",
+      "method": "GET",
+      "path": "/chewy/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "term",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Partial search text, e.g. \\",
+          "in": "query",
+          "name": "term",
+          "type": "string",
+          "x-example": "salmon dog"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "chewy-variants": {
+      "id": "chewy-variants",
+      "method": "GET",
+      "path": "/chewy/variants",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "The numeric id from a chewy.com PDP URL, e.g. \\",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "185468"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
